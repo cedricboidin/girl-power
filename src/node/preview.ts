@@ -13,8 +13,11 @@ import { existsSync, watch } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, extname, relative, resolve, sep } from "node:path";
 import sharp from "sharp";
-import { Cards, type CardDefinition } from "./card.js";
-import { CardGenerator, type BackSettings } from "./cardGenerator.js";
+import { Cards, type CardDefinition } from "../core/card.js";
+import type { BackSettings } from "../core/cards.js";
+import { cutDrawing, CUT_SIZE, PRINT_LAYOUT } from "../core/meinspiel.js";
+import { backDrawing, faceDrawing } from "../core/cards.js";
+import { deckContext, renderPng } from "./render.js";
 import {
 	DECKS_DIR,
 	listDecks,
@@ -23,10 +26,9 @@ import {
 	saveFigure,
 	type Deck,
 } from "./deck.js";
-import type { FigureConfig, FigureKey } from "./figures.js";
-import type { Rank } from "./rank.js";
-import type { Suit } from "./suit.js";
-import { CUT_SIZE, PRINT_LAYOUT, toCutCard } from "./meinspiel.js";
+import type { FigureConfig, FigureKey } from "../core/figures.js";
+import type { Rank } from "../core/rank.js";
+import type { Suit } from "../core/suit.js";
 import { backEditorPage } from "./previewBack.js";
 import { editorPage } from "./previewEditor.js";
 
@@ -63,20 +65,28 @@ const listeners = new Set<ServerResponse>();
 // Generated cards, by "<deck>/<card>" and "<deck>/<card>:thumb"
 const cache = new Map<string, Promise<Buffer>>();
 
+// A card as it is once cut, drawn with the deck settings or with `settings`
+// (figure or back settings not saved yet, from the editors)
+async function cutCard(deck: Deck, id: string, settings?: FigureConfig | Partial<BackSettings>): Promise<Buffer> {
+	const definition = cardsById.get(id);
+	const image = (settings as { image?: string } | undefined)?.image;
+	const context = await deckContext(deck, image ? [image] : []);
+	let drawing;
+	if (id === BACK_ID) {
+		drawing = backDrawing(context, { layout: PRINT_LAYOUT, back: settings as Partial<BackSettings> });
+	} else if (definition) {
+		drawing = faceDrawing(context, definition, { layout: PRINT_LAYOUT, figure: settings as FigureConfig });
+	} else {
+		throw new Error(`Unknown card ${id}`);
+	}
+	return renderPng(cutDrawing(drawing, { id: "cut" }));
+}
+
 function getCard(deckName: string, id: string): Promise<Buffer> {
 	const key = `${deckName}/${id}`;
 	let card = cache.get(key);
 	if (!card) {
-		const generator = new CardGenerator(loadDeck(deckName), PRINT_LAYOUT);
-		const definition = cardsById.get(id);
-		if (id === BACK_ID) {
-			card = generator.generateBack();
-		} else if (definition) {
-			card = generator.generateCard(definition);
-		} else {
-			throw new Error(`Unknown card ${id}`);
-		}
-		card = card.then(toCutCard);
+		card = cutCard(loadDeck(deckName), id);
 		cache.set(key, card);
 	}
 	return card;
@@ -560,18 +570,8 @@ const server = createServer(async (req, res) => {
 	if (renderMatch) {
 		const id = renderMatch[1];
 		try {
-			const generator = new CardGenerator(deck, PRINT_LAYOUT);
 			const settings = JSON.parse(url.searchParams.get("s") ?? "{}");
-			const definition = cardsById.get(id);
-			let card: Buffer;
-			if (id === BACK_ID) {
-				card = await generator.generateBack(settings as Partial<BackSettings>);
-			} else if (definition) {
-				card = await generator.generateCard(definition, settings as FigureConfig);
-			} else {
-				throw new Error(`Unknown card ${id}`);
-			}
-			const image = await sharp(await toCutCard(card))
+			const image = await sharp(await cutCard(deck, id, settings))
 				.resize({ width: RESULT_WIDTH })
 				.png()
 				.toBuffer();

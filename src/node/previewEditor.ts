@@ -1,7 +1,7 @@
 // Figure editor page of the preview server (see preview.ts)
-import { CUT_SIZE } from "./meinspiel.js";
+import { CUT_SIZE } from "../core/meinspiel.js";
 import type { Deck } from "./deck.js";
-import type { FigureConfig } from "./figures.js";
+import type { FigureConfig } from "../core/figures.js";
 
 export type EditorPageData = {
 	deck: Deck;

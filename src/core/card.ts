@@ -72,3 +72,7 @@ export const Cards = [
 	CardDefinition.from("Joker", "Heart"),
 	CardDefinition.from("Joker", "Club"),
 ];
+
+// Identifier of a card, as used in file names and settings ("Queen_of_Heart")
+export const cardId = (card: CardDefinition) =>
+	`${card.rank.name}_of_${card.suit.name}`;

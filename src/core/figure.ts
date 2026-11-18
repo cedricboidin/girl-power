@@ -1,6 +1,5 @@
-import sharp from "sharp";
-import { assert } from "ts-essentials";
 import type { DeckSettings } from "./config.js";
+import type { ImageAsset } from "./drawing.js";
 import type { FigureConfig } from "./figures.js";
 
 type Vector = { x: number; y: number };
@@ -13,22 +12,20 @@ const dot = (a: Vector, b: Vector) => a.x * b.x + a.y * b.y;
 const points = (vectors: Vector[]) =>
 	vectors.map((v) => `${v.x.toFixed(2)},${v.y.toFixed(2)}`).join(" ");
 
-// Returns an SVG drawing the figure on the card (card coordinates).
+// SVG elements drawing the figure on the card (card coordinates), ids prefixed by `id`.
 // Without band the image is drawn as is, centered on the card.
 // With a band, the half containing the head (the half on the top-center side of the band)
 // is drawn, then again rotated by 180° around the band middle, and the band is drawn
 // over the seam. The band middle lands at the center of the card.
-export async function figureSvg(
-	figure: Buffer,
+export function figureContent(
+	figure: ImageAsset,
 	settings: FigureConfig,
 	card: { width: number; height: number },
 	config: DeckSettings,
-): Promise<string> {
-	const { width, height } = await sharp(figure).metadata();
-	assert(width && height, "Figure must have valid dimensions");
-	const png = await sharp(figure).png().toBuffer();
-	const href = `data:image/png;base64,${png.toString("base64")}`;
-	const image = `<image width="${width}" height="${height}" xlink:href="${href}"/>`;
+	id: string,
+): string {
+	const { width, height } = figure;
+	const image = `<image width="${width}" height="${height}" preserveAspectRatio="none" xlink:href="${figure.href}"/>`;
 
 	const { frame } = config.border;
 	const scale =
@@ -40,17 +37,14 @@ export async function figureSvg(
 	const target = { x: card.width / 2 + offsetX, y: card.height / 2 + offsetY };
 
 	if (!settings.band) {
-		return svg(
-			card,
-			`<g transform="${placement(target, scale, { x: width / 2, y: height / 2 })}">${image}</g>`,
-		);
+		return `<g transform="${placement(target, scale, { x: width / 2, y: height / 2 })}">${image}</g>`;
 	}
 
 	const from = { x: settings.band.from[0], y: settings.band.from[1] };
 	const to = { x: settings.band.to[0], y: settings.band.to[1] };
 	const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
 	const length = Math.hypot(to.x - from.x, to.y - from.y);
-	assert(length > 0, "The two ends of the band must be different");
+	if (!(length > 0)) throw new Error("The two ends of the band must be different");
 	const direction = { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
 	let normal = { x: -direction.y, y: direction.x };
 	const head = { x: width / 2, y: 0 };
@@ -66,16 +60,13 @@ export async function figureSvg(
 	const half = [start, end, add(end, normal, far), add(start, normal, far)];
 
 	const content = `
-		<defs><clipPath id="head-side"><polygon points="${points(half)}"/></clipPath></defs>
-		<g clip-path="url(#head-side)">${image}</g>
-		<g transform="rotate(180 ${middle.x} ${middle.y})"><g clip-path="url(#head-side)">${image}</g></g>`;
+		<defs><clipPath id="${id}-head"><polygon points="${points(half)}"/></clipPath></defs>
+		<g clip-path="url(#${id}-head)">${image}</g>
+		<g transform="rotate(180 ${middle.x} ${middle.y})"><g clip-path="url(#${id}-head)">${image}</g></g>`;
 
 	const angle = (Math.atan2(direction.y, direction.x) * 180) / Math.PI;
-	return svg(
-		card,
-		`<g transform="${placement(target, scale, middle)}">${content}</g>
-		<g transform="translate(${target.x} ${target.y}) rotate(${angle})">${band(length * scale, config.band)}</g>`,
-	);
+	return `<g transform="${placement(target, scale, middle)}">${content}</g>
+		<g transform="translate(${target.x} ${target.y}) rotate(${angle})">${band(length * scale, config.band)}</g>`;
 }
 
 // Transform drawing the `anchor` point of the image at `target`, scaled by `scale`
@@ -96,8 +87,4 @@ function band(length: number, style: DeckSettings["band"]) {
 		return `<circle cx="${x}" cy="0" r="${style.beadRadius}" fill="${style.beadColor}"/>${hole}`;
 	}).join("");
 	return `<rect x="${-length / 2}" y="${-style.width / 2}" width="${length}" height="${style.width}" fill="${style.color}"/>${beads}`;
-}
-
-function svg(card: { width: number; height: number }, content: string) {
-	return `<svg width="${card.width}" height="${card.height}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${content}</svg>`;
 }

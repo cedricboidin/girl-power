@@ -1,4 +1,4 @@
-// A deck lives in its own folder: decks/<name>/
+// A deck lives in its own folder: public/decks/<name>/
 //   deck.json     look of the deck: only the values that differ from the defaults
 //                 of config.ts (same structure), plus an optional "title"
 //   figures.json  name, image and placement of each figure (see figures.ts)
@@ -7,12 +7,13 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DeckConfig, type DeckSettings } from "./config.js";
-import type { FigureConfig, FigureKey, Figures } from "./figures.js";
+import type { DeckSettings } from "../core/config.js";
+import type { FigureConfig, FigureKey, Figures } from "../core/figures.js";
+import { resolveSettings, type DeckFile } from "../core/settings.js";
 
 export const DECKS_DIR = resolve(
 	dirname(fileURLToPath(import.meta.url)),
-	"../decks",
+	"../../public/decks",
 );
 
 export type Deck = {
@@ -23,26 +24,6 @@ export type Deck = {
 	config: DeckSettings;
 	figures: Figures;
 };
-
-type DeepPartial<T> = { [K in keyof T]?: DeepPartial<T[K]> };
-
-// Objects are merged key by key, any other value (including arrays) replaces the default
-function merge<T>(defaults: T, overrides: DeepPartial<T> | undefined): T {
-	if (overrides === undefined) return defaults;
-	if (
-		typeof defaults !== "object" ||
-		defaults === null ||
-		Array.isArray(defaults)
-	) {
-		return overrides as T;
-	}
-	const base = defaults as Record<string, unknown>;
-	const result: Record<string, unknown> = { ...base };
-	for (const [key, value] of Object.entries(overrides)) {
-		result[key] = merge(base[key], value as DeepPartial<unknown>);
-	}
-	return result as T;
-}
 
 function readJson<T>(path: string, fallback: T): T {
 	return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : fallback;
@@ -65,15 +46,13 @@ export function loadDeck(name: string): Deck {
 		throw new Error(`Unknown deck "${name}"`);
 	}
 	const dir = resolve(DECKS_DIR, name);
-	const { title, ...overrides } = readJson<
-		DeepPartial<DeckSettings> & { title?: string }
-	>(resolve(dir, "deck.json"), {});
+	const file = readJson<DeckFile>(resolve(dir, "deck.json"), {});
 	return {
 		name,
-		title: title ?? name,
+		title: file.title ?? name,
 		dir,
 		imagesDir: resolve(dir, "images"),
-		config: merge(DeckConfig, overrides),
+		config: resolveSettings(file),
 		figures: readJson<Figures>(resolve(dir, "figures.json"), {}),
 	};
 }

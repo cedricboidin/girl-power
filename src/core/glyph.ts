@@ -1,18 +1,8 @@
-import opentype from "opentype.js";
-import { Asset } from "./asset.js";
+// Text drawn as SVG paths, with the glyphs of a font: the result does not depend
+// on the fonts installed where the SVG is rendered.
+import type opentype from "opentype.js";
 
 export type Box = { left: number; top: number; width: number; height: number };
-
-const fonts = new Map<string, opentype.Font>();
-
-export function loadFont(assetName: string): opentype.Font {
-	let font = fonts.get(assetName);
-	if (!font) {
-		font = opentype.loadSync(Asset.getAssetPath(assetName));
-		fonts.set(assetName, font);
-	}
-	return font;
-}
 
 function checkGlyphs(font: opentype.Font, text: string) {
 	for (const char of text) {

@@ -1,5 +1,5 @@
 // Back editor page of the preview server (see preview.ts)
-import { CUT_SIZE } from "./meinspiel.js";
+import { CUT_SIZE } from "../core/meinspiel.js";
 import type { Deck } from "./deck.js";
 
 export type BackEditorPageData = {

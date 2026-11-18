@@ -6,9 +6,9 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "test": "tsx --test",
-    "preview": "tsx watch --clear-screen=false --include 'assets/**' src/preview.ts",
-    "print": "tsx src/print.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "tsx watch --clear-screen=false --include 'public/fonts/**' src/node/preview.ts",
+    "print": "tsx src/node/print.ts"
   },
   "devDependencies": {
     "@types/node": "^22.15.20",
