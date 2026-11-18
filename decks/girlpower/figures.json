@@ -1,0 +1,118 @@
+{
+	"King_of_Heart": {
+		"name": "CHARLOTTE",
+		"image": "Reine_de_cartes_a_l_epee_doree-3.png",
+		"band": {
+			"from": [763, 358],
+			"to": [260, 1140]
+		},
+		"scale": 1.12
+	},
+	"Queen_of_Spade": {
+		"name": "PALLAS",
+		"image": "roi_bas_droite.png",
+		"band": {
+			"from": [448, 173],
+			"to": [104, 713]
+		},
+		"scale": 0.92
+	},
+	"Jack_of_Club": {
+		"name": "LAURE",
+		"image": "Dame_au_medaillon_dore-1.png",
+		"band": {
+			"from": [742, 394],
+			"to": [269, 1125]
+		},
+		"scale": 1.1
+	},
+	"Queen_of_Diamond": {
+		"name": "RAPHAËL",
+		"image": "roi_haut_droite.png",
+		"band": {
+			"from": [405, 258],
+			"to": [122, 693]
+		},
+		"scale": 0.89
+	},
+	"King_of_Spade": {
+		"name": "DAVIDA",
+		"image": "Reine_elegante_au_sceptre_dore-4.png",
+		"band": {
+			"from": [798, 306],
+			"to": [234, 1183]
+		},
+		"scale": 1.12
+	},
+	"Jack_of_Heart": {
+		"image": "Dame_Renaissance_aux_couleurs_royales-3.png",
+		"band": {
+			"from": [728, 418],
+			"to": [274, 1163]
+		},
+		"name": "HILAIRE",
+		"scale": 1.07
+	},
+	"Jack_of_Diamond": {
+		"name": "HECTORINE",
+		"image": "Reine_de_carte_au_visage_blanc.png",
+		"band": {
+			"from": [726, 455],
+			"to": [297, 1125]
+		},
+		"scale": 1.05
+	},
+	"Jack_of_Spade": {
+		"image": "Reine_au_beret_rouge_et_plume_doree-4.png",
+		"band": {
+			"from": [751, 393],
+			"to": [260, 1136]
+		},
+		"name": "ODILE",
+		"scale": 1.1
+	},
+	"King_of_Diamond": {
+		"name": "CÉSARINE",
+		"image": "Reine_medievale_en_costume_heraldique-2.png",
+		"band": {
+			"from": [781, 327],
+			"to": [239, 1174]
+		},
+		"scale": 1.12
+	},
+	"King_of_Club": {
+		"name": "ALEXANDRA",
+		"image": "Reine_elegante_au_sceptre_enflamme-1.png",
+		"band": {
+			"from": [762, 362],
+			"to": [258, 1143]
+		},
+		"scale": 1.12
+	},
+	"Queen_of_Heart": {
+		"name": "JUDE",
+		"image": "roi_bas_gauche.png",
+		"band": {
+			"from": [457, 180],
+			"to": [132, 690]
+		},
+		"scale": 0.93
+	},
+	"Queen_of_Club": {
+		"name": "ARMAND",
+		"image": "roi_haut_gauche.png",
+		"band": {
+			"from": [451, 223],
+			"to": [134, 724]
+		},
+		"scale": 0.9
+	},
+	"Joker_of_Heart": {
+		"image": "Jongleuse_elegante_au_sceptre_etoile.png",
+		"offset": [0, -100]
+	},
+	"Joker_of_Club": {
+		"image": "Jongleuse_elegante_au_sceptre_etoile.png",
+		"offset": [0, -100]
+	}
+}

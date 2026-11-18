@@ -1,0 +1,23 @@
+{
+  "name": "girl-power",
+  "version": "1.0.0",
+  "description": "Jeu de cartes Girl Power et éditeur de jeux de cartes, prêt pour l'impression chez meinspiel.de",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "tsx --test",
+    "preview": "tsx watch --clear-screen=false --include 'assets/**' src/preview.ts",
+    "print": "tsx src/print.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.20",
+    "@types/opentype.js": "^1.3.10",
+    "tsx": "^4.19.4"
+  },
+  "dependencies": {
+    "opentype.js": "^1.3.4",
+    "sharp": "^0.34.1",
+    "ts-essentials": "^10.0.4"
+  }
+}

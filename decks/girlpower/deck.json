@@ -1,0 +1,21 @@
+{
+	"title": "Girl Power",
+	"suitColors": {
+		"Diamond": "#e9370d",
+		"Club": "#0f3a20"
+	},
+	"back": {
+		"color": "#1d3a6e",
+		"patternColor": "#ffffff",
+		"margin": 60,
+		"image": "Carte_ornee_rouge_et_blanche_verticale.png",
+		"scale": 1.124,
+		"offset": [
+			0,
+			47
+		]
+	},
+	"box": {
+		"image": "Boite_Girl_Power_vintage.png"
+	}
+}

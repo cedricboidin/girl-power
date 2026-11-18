@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Fichiers d'impression (npm run print)
+print/
+.DS_Store
+*.log
