@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import type { DeckSettings } from "../core/config.js";
 import type { FigureConfig, FigureKey, Figures } from "../core/figures.js";
 import { resolveSettings, type DeckFile } from "../core/settings.js";
+import { validateDeckFile } from "../core/theme.js";
 
 export const DECKS_DIR = resolve(
 	dirname(fileURLToPath(import.meta.url)),
@@ -46,7 +47,8 @@ export function loadDeck(name: string): Deck {
 		throw new Error(`Unknown deck "${name}"`);
 	}
 	const dir = resolve(DECKS_DIR, name);
-	const file = readJson<DeckFile>(resolve(dir, "deck.json"), {});
+	const { file, problems } = validateDeckFile(readJson<unknown>(resolve(dir, "deck.json"), {}));
+	for (const problem of problems) console.warn(`${name}/deck.json : ${problem}`);
 	return {
 		name,
 		title: file.title ?? name,
