@@ -40,6 +40,18 @@ export function Gallery({ context }: { project: Project; context: DeckContext })
 					54 cartes telles qu'elles seront une fois découpées (59 × 91 mm).
 				</span>
 			</PageTitle>
+			<ol class="intro">
+				<li>
+					<a href="#/style">Choisissez un style</a> et les couleurs des enseignes.
+				</li>
+				<li>
+					Mettez vos images sur les <a href="#/figures">figures</a>, le <a href="#/verso">verso</a> et la{" "}
+					<a href="#/boite">boîte</a>.
+				</li>
+				<li>
+					<a href="#/imprimer">Téléchargez les fichiers</a> et commandez votre jeu chez meinspiel.de.
+				</li>
+			</ol>
 			{SUITS.map((suit) => (
 				<section class="suit-section" key={suit}>
 					<h2>{SUIT_TITLES[suit]}</h2>

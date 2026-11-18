@@ -753,3 +753,45 @@ input[type="range"] {
 		scroll-snap-align: start;
 	}
 }
+
+.intro {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+	margin: 6px 0 22px;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+.intro li {
+	counter-increment: step;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 10px 14px 10px 44px;
+	position: relative;
+	color: var(--muted);
+}
+.intro li::before {
+	content: counter(step);
+	position: absolute;
+	left: 12px;
+	top: 9px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--accent);
+	color: var(--accent-fg);
+	font-size: 13px;
+	font-weight: 700;
+	display: grid;
+	place-items: center;
+}
+.intro a {
+	color: var(--fg);
+}
+@media (max-width: 900px) {
+	.intro {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
