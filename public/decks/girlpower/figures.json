@@ -45,12 +45,12 @@
 		"scale": 1.12
 	},
 	"Jack_of_Heart": {
+		"name": "HILAIRE",
 		"image": "Dame_Renaissance_aux_couleurs_royales-3.png",
 		"band": {
 			"from": [728, 418],
 			"to": [274, 1163]
 		},
-		"name": "HILAIRE",
 		"scale": 1.07
 	},
 	"Jack_of_Diamond": {
@@ -63,12 +63,12 @@
 		"scale": 1.05
 	},
 	"Jack_of_Spade": {
+		"name": "ODILE",
 		"image": "Reine_au_beret_rouge_et_plume_doree-4.png",
 		"band": {
 			"from": [751, 393],
 			"to": [260, 1136]
 		},
-		"name": "ODILE",
 		"scale": 1.1
 	},
 	"King_of_Diamond": {

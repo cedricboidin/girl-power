@@ -1,9 +1,11 @@
 # Idées : laisser les utilisateurs personnaliser leurs cartes
 
-Notes de réflexion, rien n'est encore fait. État actuel : le style d'un jeu se
-règle dans `decks/<jeu>/deck.json` (valeurs qui remplacent celles de
-`src/config.ts`) ; seuls les figures, les jokers et le dos ont un éditeur dans
-l'aperçu (`npm run preview`).
+Notes de réflexion. État actuel (novembre 2026) : le site (`npm run dev`) tourne
+entièrement dans le navigateur. Le niveau 1 est fait, sauf le point 2 et l'import
+de polices : le schéma des réglages (`src/core/theme.ts`), la page « Style » et
+les thèmes de départ (Girl Power, Classique, Nuit). La question « site ou
+machine locale » est tranchée : un site statique, sans serveur, où chaque jeu
+reste dans le navigateur de la personne.
 
 ## Niveau 1 : des réglages faciles à modifier
 
@@ -13,7 +15,7 @@ l'aperçu (`npm run preview`).
    générer le formulaire, à valider `deck.json` (une faute de frappe est
    aujourd'hui ignorée sans rien dire) et à documenter. Un réglage ajouté au
    code apparaît tout seul dans l'interface.
-2. **Sortir les valeurs encore figées dans le code** (`src/cardGenerator.ts`) :
+2. **Sortir les valeurs encore figées dans le code** (`src/core/cards.ts`) :
    boîtes des coins (`RANK_BOX`, `SMALL_SUIT_BOX`, `LARGE_SUIT_BOX`), écarts du
    nom (`NAME_GAP`, `JOKER_NAME_GAP`), forme du motif du dos.
 3. **Une page « Style du jeu » dans l'aperçu**, comme l'éditeur du dos :
@@ -68,21 +70,20 @@ sécurité.
 - Deux niveaux d'interface : réglages simples pour la plupart, gabarit pour les
   plus aventureux.
 
-## Si les utilisateurs passent par un site
+## Le site
 
-Chantier à part, à n'ouvrir qu'une fois l'édition éprouvée en local :
-hébergement, comptes, stockage en ligne des jeux (au lieu de `decks/`), cache
-et file d'attente pour le rendu (sharp est coûteux), export pour l'impression
-(PDF ou PNG haute résolution avec marge de coupe).
+Fait : site statique (GitHub Pages), rendu des SVG par le navigateur, jeux
+gardés dans IndexedDB, export et import d'un jeu en zip, export pour
+l'impression (PNG 600 dpi sRGB avec fond perdu) préparé dans le navigateur.
+Pas de comptes ni de stockage en ligne : à envisager seulement si le partage
+de jeux entre personnes devient un besoin.
 
 ## Ordre conseillé
 
 1. Gabarit en calques, en y transposant fidèlement le design actuel.
-2. Schéma des réglages et page « Style du jeu » branchés sur le gabarit.
-3. Thèmes de départ.
-4. Assistant IA.
-5. Hébergement, si besoin.
+2. Brancher le schéma des réglages et la page « Style » sur le gabarit.
+3. Assistant IA.
 
-Question ouverte : les utilisateurs lanceront-ils le projet sur leur machine, ou
-passeront-ils par un site ? La réponse décide du niveau d'hébergement et de la
-place laissée au code utilisateur.
+Le code fourni par l'utilisateur tournerait dans son propre navigateur : le
+risque pour un serveur disparaît, mais un jeu partagé pourrait contenir du code
+malveillant pour celui qui l'ouvre.

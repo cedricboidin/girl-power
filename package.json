@@ -6,17 +6,27 @@
   "license": "MIT",
   "private": true,
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "typecheck": "tsc -p .",
     "test": "tsx --test tests/*.test.ts",
-    "preview": "tsx watch --clear-screen=false --include 'public/fonts/**' src/node/preview.ts",
+    "test:browser": "vite build && tsx --test --test-concurrency=1 tests/browser/*.test.ts",
     "print": "tsx src/node/print.ts"
   },
   "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.15.20",
     "@types/opentype.js": "^1.3.10",
-    "tsx": "^4.19.4"
+    "playwright-core": "^1.65.1",
+    "tsx": "^4.19.4",
+    "vite": "^6.4.6"
   },
   "dependencies": {
+    "fflate": "^0.8.3",
+    "idb-keyval": "^6.3.0",
     "opentype.js": "^1.3.4",
+    "preact": "^10.29.8",
     "sharp": "^0.34.1",
     "ts-essentials": "^10.0.4"
   }

@@ -254,9 +254,9 @@ export function validateDeckFile(input: unknown): { file: DeckFile; problems: st
 	if (typeof input !== "object" || input === null || Array.isArray(input)) {
 		return { file: {}, problems: ["Le fichier de réglages n'est pas un objet JSON."] };
 	}
-	const file = check(input as Record<string, unknown>, DeckConfig as unknown as Record<string, unknown>, "", problems);
+	const settings = check(input as Record<string, unknown>, DeckConfig as unknown as Record<string, unknown>, "", problems);
 	const { title } = input as { title?: unknown };
-	if (typeof title === "string") file.title = title;
+	const file = typeof title === "string" ? { title, ...settings } : settings;
 	return { file: file as DeckFile, problems };
 }
 

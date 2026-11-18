@@ -10,10 +10,7 @@
 		"margin": 60,
 		"image": "Carte_ornee_rouge_et_blanche_verticale.png",
 		"scale": 1.124,
-		"offset": [
-			0,
-			47
-		]
+		"offset": [0, 47]
 	},
 	"box": {
 		"image": "Boite_Girl_Power_vintage.png"

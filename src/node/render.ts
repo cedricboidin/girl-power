@@ -15,6 +15,7 @@ import {
 import type { DeckSettings } from "../core/config.js";
 import { toSvg, type DeckContext, type Drawing, type Fonts, type ImageAsset } from "../core/drawing.js";
 import type { FigureConfig } from "../core/figures.js";
+import type { PrintFile } from "../core/printFiles.js";
 import { usedImages } from "../core/settings.js";
 import type { Deck } from "./deck.js";
 
@@ -89,4 +90,17 @@ export class CardGenerator {
 		const context = await deckContext(this.deck, back?.image ? [back.image] : []);
 		return renderPng(backDrawing(context, { layout: this.layout, back }));
 	}
+}
+
+// Final file: drawn at its printing size, opaque, sRGB, with its resolution
+export function renderPrintFile(file: PrintFile): Promise<Buffer> {
+	const image = sharp(Buffer.from(toSvg(file.drawing(), file)), { limitInputPixels: false })
+		.flatten({ background: file.background })
+		.withIccProfile("srgb")
+		.withMetadata({ density: file.dpi });
+	return (
+		file.format === "jpeg"
+			? image.jpeg({ quality: 100, chromaSubsampling: "4:4:4" })
+			: image.png()
+	).toBuffer();
 }

@@ -59,10 +59,14 @@ export function figureContent(
 	const end = add(add(middle, direction, far), normal, -2);
 	const half = [start, end, add(end, normal, far), add(start, normal, far)];
 
+	// The image is embedded once and used twice: it is decoded only once
 	const content = `
-		<defs><clipPath id="${id}-head"><polygon points="${points(half)}"/></clipPath></defs>
-		<g clip-path="url(#${id}-head)">${image}</g>
-		<g transform="rotate(180 ${middle.x} ${middle.y})"><g clip-path="url(#${id}-head)">${image}</g></g>`;
+		<defs>
+			<clipPath id="${id}-head"><polygon points="${points(half)}"/></clipPath>
+			<g id="${id}-half" clip-path="url(#${id}-head)">${image}</g>
+		</defs>
+		<use xlink:href="#${id}-half"/>
+		<use xlink:href="#${id}-half" transform="rotate(180 ${middle.x} ${middle.y})"/>`;
 
 	const angle = (Math.atan2(direction.y, direction.x) * 180) / Math.PI;
 	return `<g transform="${placement(target, scale, middle)}">${content}</g>

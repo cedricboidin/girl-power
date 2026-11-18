@@ -3,27 +3,13 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import sharp from "sharp";
 import { BOX_MM, boxGuides } from "../core/box.js";
 import { toSvg } from "../core/drawing.js";
-import { printFiles, type PrintFile } from "../core/printFiles.js";
+import { printFiles } from "../core/printFiles.js";
 import { listDecks, loadDeck } from "./deck.js";
-import { deckContext } from "./render.js";
+import { deckContext, renderPrintFile } from "./render.js";
 
 const PRINT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../../print");
-
-// Final file: drawn at its printing size, opaque, sRGB, with its resolution
-export function renderPrintFile(file: PrintFile): Promise<Buffer> {
-	const image = sharp(Buffer.from(toSvg(file.drawing(), file)), { limitInputPixels: false })
-		.flatten({ background: file.background })
-		.withIccProfile("srgb")
-		.withMetadata({ density: file.dpi });
-	return (
-		file.format === "jpeg"
-			? image.jpeg({ quality: 100, chromaSubsampling: "4:4:4" })
-			: image.png()
-	).toBuffer();
-}
 
 async function main() {
 	const name = process.argv[2];
