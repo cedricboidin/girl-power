@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fitPattern, patternMargins } from "../src/core/backFit.js";
 
-// The back of Girl Power: a red pattern of 710×1191 px in an image of 1024×1536
-const image = { width: 1024, height: 1536 };
-const pattern = { left: 157, top: 149, width: 710, height: 1191 };
+// The back of Girl Power: a purple pattern of 713×1193 px in an image of 1024×1535
+const image = { width: 1024, height: 1535 };
+const pattern = { left: 156, top: 148, width: 713, height: 1193 };
 
 describe("back pattern placement", () => {
 	it("leaves the margin on the limiting sides, centered", () => {
@@ -17,7 +17,7 @@ describe("back pattern placement", () => {
 	});
 	it("finds the settings chosen by hand for the deck", () => {
 		const { scale, offset } = fitPattern(image, pattern, 3);
-		assert.ok(Math.abs(scale - 1.124) < 0.003, `scale ${scale}`);
-		assert.ok(Math.abs(offset[1] - 47) <= 2, `offset ${offset}`);
+		assert.ok(Math.abs(scale - 1.122) < 0.003, `scale ${scale}`);
+		assert.ok(Math.abs(offset[1] - 46) <= 2, `offset ${offset}`);
 	});
 });
