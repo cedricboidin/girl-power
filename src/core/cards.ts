@@ -303,7 +303,8 @@ export function backDrawing(
 		`<rect width="${width}" height="${height}" rx="${layout ? 0 : border.cornerRadius}" fill="${settings.background}"/>`,
 	];
 	if (back.image) {
-		// Covers the card at zoom 1, centered, then zoomed and shifted
+		// Covers the card at zoom 1, centered, then zoomed and shifted; its transparent
+		// parts show the card background, like the figures
 		const image = getImage(context, back.image);
 		const scale =
 			Math.max(inner.width / image.width, inner.height / image.height) * back.scale;
@@ -313,7 +314,6 @@ export function backDrawing(
 		elements.push(
 			`<defs><clipPath id="${id}-inner"><rect ${innerRect}/></clipPath></defs>
 			<g clip-path="url(#${id}-inner)">
-				<rect ${innerRect} fill="${back.color}"/>
 				<image x="${x}" y="${y}" width="${image.width * scale}" height="${image.height * scale}" preserveAspectRatio="none"
 					xlink:href="${image.href}"/>
 			</g>`,
