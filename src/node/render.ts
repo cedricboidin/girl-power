@@ -69,9 +69,13 @@ export async function deckContext(deck: Deck, extraImages: string[] = []): Promi
 	};
 }
 
+// Our SVGs embed the images as data URIs: a large image (a box lid in high
+// definition) exceeds the size librsvg accepts by default
+const SVG_INPUT = { limitInputPixels: false, unlimited: true } as const;
+
 // PNG of a drawing, at its own size or at `size`
 export function renderPng(drawing: Drawing, size?: { width: number; height: number }): Promise<Buffer> {
-	return sharp(Buffer.from(toSvg(drawing, size)), { limitInputPixels: false }).png().toBuffer();
+	return sharp(Buffer.from(toSvg(drawing, size)), SVG_INPUT).png().toBuffer();
 }
 
 // Same API as before the drawings were SVG: PNG of a face or of the back
@@ -94,7 +98,7 @@ export class CardGenerator {
 
 // Final file: drawn at its printing size, opaque, sRGB, with its resolution
 export function renderPrintFile(file: PrintFile): Promise<Buffer> {
-	const image = sharp(Buffer.from(toSvg(file.drawing(), file)), { limitInputPixels: false })
+	const image = sharp(Buffer.from(toSvg(file.drawing(), file)), SVG_INPUT)
 		.flatten({ background: file.background })
 		.withIccProfile("srgb")
 		.withMetadata({ density: file.dpi });
