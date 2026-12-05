@@ -10,12 +10,12 @@
 	},
 	"Queen_of_Spade": {
 		"name": "PALLAS",
-		"image": "roi_bas_droite.png",
+		"image": "Roi_de_profil_en_tenue_heraldique.png",
 		"band": {
-			"from": [448, 173],
-			"to": [104, 713]
+			"from": [801, 341],
+			"to": [249, 1177]
 		},
-		"scale": 0.92
+		"scale": 1.06
 	},
 	"Jack_of_Club": {
 		"name": "LAURE",
@@ -28,12 +28,12 @@
 	},
 	"Queen_of_Diamond": {
 		"name": "RAPHAËL",
-		"image": "roi_haut_droite.png",
+		"image": "Roi_barbu_en_tunique_rouge_corsetee.png",
 		"band": {
-			"from": [405, 258],
-			"to": [122, 693]
+			"from": [756, 393],
+			"to": [304, 1100]
 		},
-		"scale": 0.89
+		"scale": 1.1
 	},
 	"King_of_Spade": {
 		"name": "DAVIDA",
@@ -91,21 +91,21 @@
 	},
 	"Queen_of_Heart": {
 		"name": "JUDE",
-		"image": "roi_bas_gauche.png",
+		"image": "Roi_medieval_avec_fleur_rouge.png",
 		"band": {
-			"from": [457, 180],
-			"to": [132, 690]
+			"from": [819, 319],
+			"to": [226, 1196]
 		},
-		"scale": 0.93
+		"scale": 1.06
 	},
 	"Queen_of_Club": {
 		"name": "ARMAND",
-		"image": "roi_haut_gauche.png",
+		"image": "Roi_barbu_en_veste_rouge_et_doree.png",
 		"band": {
-			"from": [451, 223],
-			"to": [134, 724]
+			"from": [795, 337],
+			"to": [250, 1180]
 		},
-		"scale": 0.9
+		"scale": 1.06
 	},
 	"Joker_of_Heart": {
 		"image": "Jongleuse_elegante_au_sceptre_etoile.png",
