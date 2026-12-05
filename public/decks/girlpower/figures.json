@@ -100,12 +100,12 @@
 	},
 	"Queen_of_Club": {
 		"name": "ARMAND",
-		"image": "Roi_barbu_en_veste_rouge_et_doree.png",
+		"image": "Roi_a_col_montant_rouge_et_or.png",
 		"band": {
-			"from": [795, 337],
-			"to": [250, 1180]
+			"from": [793, 338],
+			"to": [253, 1180]
 		},
-		"scale": 1.11
+		"scale": 1.12
 	},
 	"Joker_of_Heart": {
 		"image": "Jongleuse_elegante_au_sceptre_etoile.png",
