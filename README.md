@@ -27,7 +27,7 @@ boîte (600 dpi, sRGB, avec le fond perdu), et explique comment passer la comman
 ## Créer votre propre jeu
 
 Le jeu Girl Power est fait avec un atelier en ligne, que chacun peut utiliser pour
-créer un autre jeu : [**ouvrir l'atelier**](https://COMPTE.github.io/girl-power/).
+créer un autre jeu : [**ouvrir l'atelier**](https://cedricboidin.github.io/girl-power/).
 
 Vous pouvez imprimer votre jeu sur [meinspiel.de](https://www.meinspiel.de) de la même manière que le jeu Girl Power.
 
