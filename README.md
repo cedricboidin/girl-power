@@ -2,11 +2,11 @@
 
 ## Pourquoi ce jeu
 
-Tout est parti d'une leçon de cartes avec ma fille. Au moment d'expliquer la  
-valeur des figures, je me suis senti mal à l'aise : le roi bat la dame, et c'est le  
-cas dans presque tous les jeux de cartes. Difficile de le justifier autrement que  
-par notre histoire, celle d'une société patriarcale qui a toujours placé l'homme  
-au-dessus de la femme, ce qu'on essaie de combattre dans notre éducation !  
+Tout est parti d'une leçon de cartes avec ma fille. Au moment d'expliquer la
+valeur des figures, je me suis senti mal à l'aise : le roi bat la dame, et c'est le
+cas dans presque tous les jeux de cartes. Difficile de le justifier autrement que
+par notre histoire, celle d'une société patriarcale qui a toujours placé l'homme
+au-dessus de la femme, ce qu'on essaie de combattre dans notre éducation !
 
 J'ai donc décidé d'y remédier en créant un jeu inversé, pour proposer une autre
 vision. Dans **Girl Power**, la carte la plus forte est une reine.
