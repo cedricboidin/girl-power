@@ -165,6 +165,29 @@ h3 {
 .save-state.error::before {
 	background: var(--error);
 }
+.github-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	border: 1px solid var(--line-strong);
+	background: var(--surface-2);
+	color: var(--fg);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: border-color 0.15s, color 0.15s;
+}
+.github-link:hover {
+	border-color: var(--magenta);
+	color: var(--plum);
+}
+.footer a {
+	color: var(--plum);
+	text-underline-offset: 3px;
+}
 
 main {
 	max-width: 1400px;
@@ -797,6 +820,17 @@ input[type="range"] {
 		padding-right: 16px;
 	}
 	.brand-sub {
+		display: none;
+	}
+	/* The dot alone: the text stays for screen readers */
+	.save-state {
+		font-size: 0;
+		margin-left: auto;
+	}
+	.github-link {
+		padding: 7px;
+	}
+	.github-link span {
 		display: none;
 	}
 	.nav {
