@@ -105,3 +105,90 @@ export function jpegWithDpi(jpeg: Uint8Array, dpi: number): Uint8Array {
 	result.set(jpeg.subarray(2), 2 + app0.length);
 	return result;
 }
+
+// Width and height of a PNG, JPEG or WebP image read from its header, without
+// decoding its pixels (a 25-megapixel image weighs about 100 MB decoded). The
+// size is the one shown: a JPEG turned a quarter by its Exif orientation has its
+// sides swapped, as browsers draw it. Undefined when the header is not found in
+// the bytes given (then decode the image).
+export function imageDimensions(bytes: Uint8Array): { width: number; height: number } | undefined {
+	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+	const ascii = (start: number, end: number) => String.fromCharCode(...bytes.subarray(start, end));
+	const size = (width: number, height: number) => (width > 0 && height > 0 ? { width, height } : undefined);
+	try {
+		if (PNG_SIGNATURE.every((byte, i) => bytes[i] === byte)) {
+			return ascii(12, 16) === "IHDR" ? size(view.getUint32(16), view.getUint32(20)) : undefined;
+		}
+		if (bytes[0] === 0xff && bytes[1] === 0xd8) return jpegDimensions(bytes, view, ascii);
+		if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") {
+			const kind = ascii(12, 16);
+			// Extended WebP: its Exif orientation is not read
+			if (kind === "VP8X" && !(bytes[20] & 0x08)) {
+				const side = (at: number) => 1 + (bytes[at] | (bytes[at + 1] << 8) | (bytes[at + 2] << 16));
+				return size(side(24), side(27));
+			}
+			if (kind === "VP8L" && bytes[20] === 0x2f) {
+				const bits = view.getUint32(21, true);
+				return size((bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1);
+			}
+			if (kind === "VP8 " && bytes[23] === 0x9d && bytes[24] === 0x01 && bytes[25] === 0x2a) {
+				return size(view.getUint16(26, true) & 0x3fff, view.getUint16(28, true) & 0x3fff);
+			}
+		}
+	} catch {
+		// Header cut short: read past the bytes given
+	}
+	return undefined;
+}
+
+function jpegDimensions(
+	bytes: Uint8Array,
+	view: DataView,
+	ascii: (start: number, end: number) => string,
+): { width: number; height: number } | undefined {
+	let orientation = 1;
+	let offset = 2;
+	while (offset + 4 <= bytes.length) {
+		if (bytes[offset] !== 0xff) return undefined;
+		const marker = bytes[offset + 1];
+		if (marker === 0xff) {
+			offset++; // fill byte
+			continue;
+		}
+		if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd8)) {
+			offset += 2; // markers without length
+			continue;
+		}
+		if (marker === 0xd9 || marker === 0xda) return undefined; // end of image, start of scan
+		const start = offset + 4;
+		if (marker === 0xe1 && ascii(start, start + 6) === "Exif\0\0") {
+			orientation = exifOrientation(bytes, view, ascii, start + 6) ?? orientation;
+		}
+		// Start of frame (C4, C8 and CC are other tables)
+		if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+			const height = view.getUint16(start + 1);
+			const width = view.getUint16(start + 3);
+			if (width === 0 || height === 0) return undefined;
+			return orientation >= 5 && orientation <= 8 ? { width: height, height: width } : { width, height };
+		}
+		offset += 2 + view.getUint16(offset + 2);
+	}
+	return undefined;
+}
+
+function exifOrientation(
+	bytes: Uint8Array,
+	view: DataView,
+	ascii: (start: number, end: number) => string,
+	tiff: number,
+): number | undefined {
+	const little = ascii(tiff, tiff + 2) === "II";
+	const ifd = tiff + view.getUint32(tiff + 4, little);
+	const count = view.getUint16(ifd, little);
+	for (let i = 0; i < count; i++) {
+		const entry = ifd + 2 + i * 12;
+		if (entry + 12 > bytes.length) break;
+		if (view.getUint16(entry, little) === 0x0112) return view.getUint16(entry + 8, little);
+	}
+	return undefined;
+}

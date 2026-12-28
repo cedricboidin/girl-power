@@ -2,6 +2,7 @@
 import opentype from "opentype.js";
 import { DeckConfig, type DeckSettings } from "../core/config.js";
 import type { Fonts, ImageAsset } from "../core/drawing.js";
+import { imageDimensions } from "../core/fileMetadata.js";
 
 // URL of a file of public/ (fonts, default deck), wherever the site is served
 export function publicUrl(path: string): string {
@@ -48,7 +49,11 @@ function readAsDataUrl(blob: Blob): Promise<string> {
 	});
 }
 
+// The header of the file is enough; decoding the whole image is the last resort
 async function imageSize(blob: Blob): Promise<{ width: number; height: number }> {
+	const header = new Uint8Array(await blob.slice(0, 256 * 1024).arrayBuffer());
+	const fromHeader = imageDimensions(header);
+	if (fromHeader) return fromHeader;
 	const bitmap = await createImageBitmap(blob);
 	const size = { width: bitmap.width, height: bitmap.height };
 	bitmap.close();
