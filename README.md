@@ -1,31 +1,39 @@
 # Girl Power
 
-Le jeu de cartes **Girl Power** (52 cartes, 2 jokers, verso et boîte), et
-l'atelier qui le fabrique : un site où chacun peut changer les couleurs, mettre
-ses propres images et télécharger les fichiers prêts pour l'impression chez
-[meinspiel.de](https://www.meinspiel.de) (cartes 59 × 91 mm, boîte
-« Spielkarten-Box 1 »).
+## Pourquoi ce jeu
 
-Le site fonctionne entièrement dans le navigateur : les images et les réglages
-restent sur l'ordinateur de la personne, rien n'est envoyé sur un serveur.
+Tout est parti d'une leçon de cartes avec ma fille. Au moment d'expliquer la  
+valeur des figures, je me suis senti mal à l'aise : le roi bat la dame, et c'est le  
+cas dans presque tous les jeux de cartes. Difficile de le justifier autrement que  
+par notre histoire, celle d'une société patriarcale qui a toujours placé l'homme  
+au-dessus de la femme, ce qu'on essaie de combattre dans notre éducation.
 
-## Le site
+J'ai donc décidé d'y remédier en créant un jeu inversé, pour proposer une autre
+vision. Dans **Girl Power**, la carte la plus forte est une reine.
 
-- **Le jeu** : les 54 cartes et le verso, telles qu'elles seront une fois découpées.
-- **Style** : thèmes de départ (Girl Power, Classique, Nuit) et tous les réglages :
-  couleur de chaque enseigne, fond, cadre, bandeau des figures, prénoms, jokers…
-- **Figures** : l'image de chaque figure et des jokers, la bande qui sépare les deux
-  moitiés, le prénom, le zoom.
-- **Verso** : une image (avec placement automatique du motif et d'une marge) ou un
-  motif simple.
-- **Boîte** : une image toute prête du couvercle (gabarit téléchargeable) ou un
-  couvercle composé automatiquement.
-- **Imprimer** : vérifie la résolution des images et prépare un zip avec les 54 faces,
-  le verso et la boîte, à 600 dpi, sRGB, avec le fond perdu.
-- **Mon jeu** : export et import du jeu complet (.zip), jeu vierge, retour au jeu
-  Girl Power.
+## Les honneurs : **R**eines, **D**ucs et **V**alettes
 
-## Développer
+![Les douze figures du jeu Girl Power](docs/images/honneurs.png)
+
+## L'imprimer
+
+Le jeu complet (52 cartes, 2 jokers, verso et boîte) est prêt à être imprimé
+chez [meinspiel.de](https://www.meinspiel.de) : cartes à jouer au format
+59 × 91 mm et boîte « Spielkarten-Box 1 ».
+
+Sur le site, la page **Imprimer** prépare un zip avec les 54 faces, le verso et la
+boîte (600 dpi, sRGB, avec le fond perdu), et explique comment passer la commande.
+
+## Créer votre propre jeu
+
+Le jeu Girl Power est fait avec un atelier en ligne, que chacun peut utiliser pour
+créer un autre jeu : [**ouvrir l'atelier**](https://COMPTE.github.io/girl-power/).
+
+Vous pouvez imprimer votre jeu sur [meinspiel.de](https://www.meinspiel.de) de la même manière que le jeu Girl Power.
+
+## Pour les développeurs
+
+### Développer
 
 ```sh
 npm install
@@ -36,31 +44,3 @@ npm run test:browser # le site dans Chrome et WebKit (Playwright)
 npm run print -- girlpower   # les fichiers d'impression dans print/girlpower/
 ```
 
-En développement, la page **Mon jeu** propose aussi « Enregistrer dans le dépôt » :
-le jeu modifié dans le site est écrit dans `public/decks/girlpower/`.
-
-Les tests de rendu comparent les cartes à des images de référence
-(`tests/references/`). Après un changement voulu de l'apparence :
-`UPDATE_REFERENCES=1 npm test`.
-
-### Organisation
-
-- `src/core/` : la logique commune, sans Node ni navigateur. Les cartes, le verso et
-  la boîte y sont dessinés en SVG (`cards.ts`, `box.ts`), à partir des réglages
-  (`config.ts`, décrits pour l'interface dans `theme.ts`) et des figures.
-- `src/node/` : le rendu avec sharp et l'export d'impression en ligne de commande.
-- `src/web/` : le site (Preact), qui dessine les mêmes SVG dans le navigateur.
-- `public/` : les polices et le jeu Girl Power, servis tels quels par le site.
-
-## Publier sur GitHub Pages
-
-`npm run build` produit un site statique dans `dist/`, qui fonctionne depuis
-n'importe quel dossier. Le workflow `.github/workflows/pages.yml` le publie à chaque
-push sur `main`, une fois GitHub Pages activé dans les réglages du dépôt
-(Settings › Pages › Source : GitHub Actions).
-
-## Licence
-
-Code sous licence MIT (voir `LICENSE`). Polices : Bitstream Charter et DejaVu Sans,
-voir leurs licences dans `public/fonts/`. Les images du jeu Girl Power ont été
-créées pour ce projet.
