@@ -2,7 +2,7 @@
 
 ## Pourquoi ce jeu
 
-Tout est parti du moment où j'ai voulu apprendre à ma fille de 5 ans à jouer aux cartes. Au moment d'expliquer la
+Tout est parti le jour où j'ai voulu apprendre à ma fille de 5 ans à jouer aux cartes. Au moment d'expliquer la  
 valeur des figures, je me suis senti mal à l'aise : le roi est le plus fort, plus fort que la dame... parce que c'est normal ! 😳
 
 Difficile de le justifier autrement que par notre société patriarcale, qui a depuis longtemps placé l'homme au-dessus de la femme, ce que nous essayons justement de combattre dans notre éducation familiale !
@@ -11,7 +11,7 @@ J'ai donc décidé de proposer un jeu de cartes alternatif, où le genre de tout
 
 ## Les honneurs : **R**eines, **D**ucs et **V**alettes
 
-Pour ne pas perdre les adultes et les plus vieilles générations, j'ai décidé de garder les symboles actuels: le **R** pour la **R**eine, le **D** pour le **D**uc (ou le **D**auphin, si vous préférez), le **V** pour la **V**alette (et oui, pourquoi pas féminiser certains noms 😄). Vous verrez qu'appeler une Reine une Reine et un Duc un Duc est déjà un exercice difficile. 😅
+Pour ne pas perdre les adultes et les plus vieilles générations, j'ai décidé de garder les symboles actuels: le **R** pour la **R**eine, le **D** pour le **D**uc, le **V** pour la **V**alette (et oui, pourquoi ne pas féminiser certains noms 😄). Vous verrez qu'appeler une Reine une Reine et un Duc un Duc est déjà un exercice difficile. 😅
 
 ![Les douze figures du jeu Girl Power](docs/images/honneurs.png)
 
