@@ -2,7 +2,7 @@
 
 ## Pourquoi ce jeu
 
-Tout est parti le jour où j'ai voulu apprendre à ma fille de 5 ans à jouer aux cartes. Au moment d'expliquer la  
+Tout a commencé lorsque j'ai voulu apprendre à ma fille de 5 ans à jouer aux cartes. Quand il a fallu lui expliquer la
 valeur des figures, je me suis senti mal à l'aise : le roi est le plus fort, plus fort que la dame... parce que c'est normal ! 😳
 
 Difficile de le justifier autrement que par notre société patriarcale, qui a depuis longtemps placé l'homme au-dessus de la femme, ce que nous essayons justement de combattre dans notre éducation familiale !
