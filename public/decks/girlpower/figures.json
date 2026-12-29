@@ -1,7 +1,7 @@
 {
 	"King_of_Heart": {
 		"name": "CHARLOTTE",
-		"image": "Reine_de_cartes_a_l_epee_doree-3.png",
+		"image": "Reine_de_coeur.png",
 		"band": {
 			"from": [763, 358],
 			"to": [260, 1140]
@@ -10,7 +10,7 @@
 	},
 	"Queen_of_Spade": {
 		"name": "PALLAS",
-		"image": "Roi_de_profil_en_tenue_heraldique.png",
+		"image": "Duc_de_pique.png",
 		"band": {
 			"from": [801, 341],
 			"to": [249, 1177]
@@ -19,7 +19,7 @@
 	},
 	"Jack_of_Club": {
 		"name": "LAURE",
-		"image": "Dame_au_medaillon_dore-1.png",
+		"image": "Valette_de_trefle.png",
 		"band": {
 			"from": [742, 394],
 			"to": [269, 1125]
@@ -28,7 +28,7 @@
 	},
 	"Queen_of_Diamond": {
 		"name": "RAPHAËL",
-		"image": "Roi_barbu_en_tunique_rouge_corsetee.png",
+		"image": "Duc_de_carreau.png",
 		"band": {
 			"from": [756, 393],
 			"to": [304, 1100]
@@ -37,7 +37,7 @@
 	},
 	"King_of_Spade": {
 		"name": "DAVIDA",
-		"image": "Reine_elegante_au_sceptre_dore-4.png",
+		"image": "Reine_de_pique.png",
 		"band": {
 			"from": [798, 306],
 			"to": [234, 1183]
@@ -46,7 +46,7 @@
 	},
 	"Jack_of_Heart": {
 		"name": "HILAIRE",
-		"image": "Dame_Renaissance_aux_couleurs_royales-3.png",
+		"image": "Valette_de_coeur.png",
 		"band": {
 			"from": [728, 418],
 			"to": [274, 1163]
@@ -55,7 +55,7 @@
 	},
 	"Jack_of_Diamond": {
 		"name": "HECTORINE",
-		"image": "Reine_de_carte_au_visage_blanc.png",
+		"image": "Valette_de_carreau.png",
 		"band": {
 			"from": [726, 455],
 			"to": [297, 1125]
@@ -64,7 +64,7 @@
 	},
 	"Jack_of_Spade": {
 		"name": "ODILE",
-		"image": "Reine_au_beret_rouge_et_plume_doree-4.png",
+		"image": "Valette_de_pique.png",
 		"band": {
 			"from": [751, 393],
 			"to": [260, 1136]
@@ -73,7 +73,7 @@
 	},
 	"King_of_Diamond": {
 		"name": "CÉSARINE",
-		"image": "Reine_medievale_en_costume_heraldique-2.png",
+		"image": "Reine_de_carreau.png",
 		"band": {
 			"from": [781, 327],
 			"to": [239, 1174]
@@ -82,7 +82,7 @@
 	},
 	"King_of_Club": {
 		"name": "ALEXANDRA",
-		"image": "Reine_elegante_au_sceptre_enflamme-1.png",
+		"image": "Reine_de_trefle.png",
 		"band": {
 			"from": [762, 362],
 			"to": [258, 1143]
@@ -91,7 +91,7 @@
 	},
 	"Queen_of_Heart": {
 		"name": "JUDE",
-		"image": "Roi_medieval_avec_fleur_rouge.png",
+		"image": "Duc_de_coeur.png",
 		"band": {
 			"from": [819, 319],
 			"to": [226, 1196]
@@ -100,7 +100,7 @@
 	},
 	"Queen_of_Club": {
 		"name": "ARMAND",
-		"image": "Roi_a_col_montant_rouge_et_or.png",
+		"image": "Duc_de_trefle.png",
 		"band": {
 			"from": [793, 338],
 			"to": [253, 1180]
@@ -108,11 +108,11 @@
 		"scale": 1.12
 	},
 	"Joker_of_Heart": {
-		"image": "Jongleuse_elegante_au_sceptre_etoile.png",
+		"image": "Jongleuse.png",
 		"offset": [0, -100]
 	},
 	"Joker_of_Club": {
-		"image": "Jongleuse_elegante_au_sceptre_etoile.png",
+		"image": "Jongleuse.png",
 		"offset": [0, -100]
 	}
 }

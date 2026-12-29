@@ -8,11 +8,11 @@
 		"color": "#1d3a6e",
 		"patternColor": "#ffffff",
 		"margin": 60,
-		"image": "Dos_victorien_violet.png",
+		"image": "Dos.png",
 		"scale": 1.122,
 		"offset": [-1, 46]
 	},
 	"box": {
-		"image": "Boite_Girl_Power_violet.jpg"
+		"image": "Boite.jpg"
 	}
 }
