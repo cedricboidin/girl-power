@@ -15,6 +15,8 @@ Pour ne pas perdre les adultes et les plus vieilles générations, j'ai décidé
 
 ![Les douze figures du jeu Girl Power](docs/images/honneurs.png)
 
+Et merci aux nouvelles technos d'IA qui m'ont permis de générer ces figures quasi-telles que je les imaginais !
+
 ## L'imprimer
 
 Le jeu complet (52 cartes, 2 jokers, verso et boîte) est prêt à être imprimé
