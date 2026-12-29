@@ -132,13 +132,13 @@ export function PrintPage({ project, context }: { project: Project; context: Dec
 					<h2>Commander chez meinspiel.de</h2>
 					<ol class="steps">
 						<li>
-							Choisissez les cartes à jouer au format <b>59 × 91 mm</b> (54 cartes), et la boîte <b>« Spielkarten-Box 1 »</b>.
+							Choisissez les cartes à jouer au format <b>59 × 91 mm</b> (54 cartes).
 						</li>
 						<li>Envoyez les faces dans l'ordre, fichiers 01 à 54.</li>
 						<li>Envoyez <b>back.png</b> comme dos, le même pour toutes les cartes.</li>
 						<li>
-							Pour la boîte, envoyez <b>box.jpg</b>. <b>box_guides.png</b> sert seulement à vérifier la découpe et les
-							plis : ne l'envoyez pas.
+							Pour la boîte, choisissez la boîte <b>« Spielkarten-Box 1 »</b>. Puis envoyez <b>box.jpg</b>. (box_guides.png sert seulement à vérifier la découpe et les
+							plis : ne l'envoyez pas).
 						</li>
 						<li>
 							Vérifiez l'aperçu de meinspiel : la découpe peut être décalée de 1,5 mm, les coins sont arrondis à 5 mm.
